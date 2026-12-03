@@ -5,7 +5,8 @@
 
 library(TAF)
 
-# name of the run on stockassessment.org, also used in SOFTWARE.bib
+# name of the run on stockassessment.org, also used in sesam_online.R and
+# SOFTWARE.bib
 sesam_assessment <- "NP_Sep2025_bench_final"
 
 sesam_dir <-

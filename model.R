@@ -1,9 +1,10 @@
 # model.R - Run analysis, write model results
 # SESAMfromSA_taf_template/model.R
 
-# Before: data/obs.csv, data/aux.csv, boot/software/sesam.cpp
+# Before: data/obs.csv, data/aux.csv, boot/software/sesam.cpp,
+#         boot/data/sesam_online/sum.RData
 # After:  model/fit.rds, model/retro.rds, model/leaveout.rds,
-#         model/forecast.rds
+#         model/forecast.rds, model/check.csv
 
 source("config.R")
 source("utilities.R")
@@ -23,6 +24,7 @@ aux <- read.taf("data/aux.csv")
 # RUN
 source("model_sesam.R")
 source("model_retro.R")
+source("model_check.R")
 source("model_leaveout.R")
 source("model_forecast.R")
 

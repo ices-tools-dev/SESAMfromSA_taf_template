@@ -28,6 +28,8 @@ The model step compiles `sesam.cpp`, so a C++ compiler is needed.
   - `SOFTWARE.bib` downloads `sesam.cpp` from the run on stockassessment.org.
   - `DATA.bib` and `sesam_data.R` download `obs.dat` and `aux.dat` from the
     same run.
+  - `DATA.bib` and `sesam_online.R` download the run's results
+    (`run/sum.RData`), to check the TAF fit against.
 - `config.R`: all settings, taken from `src/sesam.R` and `src/plotscript.R`
   of the run. These are the data choices, the model configuration
   (catchability and variance couplings, F jumps, M multiplier), the
@@ -38,6 +40,10 @@ The model step compiles `sesam.cpp`, so a C++ compiler is needed.
 - `model.R`: compiles SESAM in `model/`, then runs:
   - `model_sesam.R`: the fit, with one-step-ahead and process residuals.
   - `model_retro.R`: the retrospective analysis, removing 1 to 5 years.
+  - `model_check.R`: compares the TAF fit with the run on
+    stockassessment.org (likelihood, parameters, SSB, Fbar, recruitment and
+    Mohn's rho), and writes `model/check.csv`. It gives a warning if any
+    difference is above its tolerance.
   - `model_leaveout.R`: the leave-one-out analysis, removing fleets 2 to 5.
   - `model_forecast.R`: Blim and Bpa, and forecasts with status quo F, zero
     F, F such that P(SSB < Blim) = 0.05 and 0.5, F such that
@@ -53,8 +59,8 @@ The model step compiles `sesam.cpp`, so a C++ compiler is needed.
 
 ## Use for another stock
 
-1. Change the run name in `boot/sesam_data.R` and the URL in
-   `boot/SOFTWARE.bib`.
+1. Change the run name in `boot/sesam_data.R` and `boot/sesam_online.R`,
+   and the URL in `boot/SOFTWARE.bib`.
 2. Copy the settings from the run's `src/sesam.R` and `src/plotscript.R` into
    `config.R`, and the data steps into `data.R`.
 
