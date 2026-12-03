@@ -4,7 +4,8 @@ TAF template for the SESAMfromSA method: a SESAM assessment run on
 [stockassessment.org](https://stockassessment.org), converted to a TAF
 analysis.
 
-SESAM is a seasonal (quarterly) state-space assessment model, written in TMB.
+SESAM is a seasonal (quarterly) state-space assessment model, written in TMB
+by Casper W. Berg and Anders Nielsen.
 It is not an R package: each run on stockassessment.org compiles its own copy
 of `sesam.cpp`, with the model settings in `src/sesam.R`.
 
