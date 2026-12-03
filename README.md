@@ -8,6 +8,11 @@ SESAM is a seasonal (quarterly) state-space assessment model, written in TMB.
 It is not an R package: each run on stockassessment.org compiles its own copy
 of `sesam.cpp`, with the model settings in `src/sesam.R`.
 
+The template runs SESAM in [RTMB](https://cran.r-project.org/package=RTMB),
+converted from `sesam.cpp` (`utilities_rtmb.R`), so no compilation is
+needed. The original `sesam.cpp` can still be used, by setting
+`model_engine <- "TMB"` in `config.R`.
+
 The example is Norway pout (benchmark 2025, WGNSSK), from the run
 [NP_Sep2025_bench_final](https://stockassessment.org/datadisk/stockassessment/userdirs/user3/NP_Sep2025_bench_final/).
 
@@ -15,12 +20,13 @@ The example is Norway pout (benchmark 2025, WGNSSK), from the run
 
 ```r
 library(TAF)
-install.packages(c("TMB", "mgcv", "icesAdvice", "plot.matrix", "ellipse"))
+install.packages(c("RTMB", "mgcv", "icesAdvice", "plot.matrix", "ellipse"))
 taf.boot()
 source.all()
 ```
 
-The model step compiles `sesam.cpp`, so a C++ compiler is needed.
+With `model_engine <- "TMB"`, the model step compiles `sesam.cpp`, which
+needs the TMB package and a C++ compiler.
 
 ## Files
 
@@ -30,14 +36,14 @@ The model step compiles `sesam.cpp`, so a C++ compiler is needed.
     same run.
   - `DATA.bib` and `sesam_online.R` download the run's results
     (`run/sum.RData`), to check the TAF fit against.
-- `config.R`: all settings, taken from `src/sesam.R` and `src/plotscript.R`
-  of the run. These are the data choices, the model configuration
+- `config.R`: the model engine (RTMB or TMB), and all settings, taken from
+  `src/sesam.R` and `src/plotscript.R` of the run. These are the data choices, the model configuration
   (catchability and variance couplings, F jumps, M multiplier), the
   diagnostics, and the forecast and reference point settings.
 - `data.R`: data cleaning. It removes the commercial CPUE fleet, splits the
   Scottish survey age 0, removes unobserved time steps and ages, merges 4+
   into 3+, and starts in 1984.
-- `model.R`: compiles SESAM in `model/`, then runs:
+- `model.R`: compiles `sesam.cpp` in `model/` (TMB only), then runs:
   - `model_sesam.R`: the fit, with one-step-ahead and process residuals.
   - `model_retro.R`: the retrospective analysis, removing 1 to 5 years.
   - `model_check.R`: compares the TAF fit with the run on
@@ -56,6 +62,8 @@ The model step compiles `sesam.cpp`, so a C++ compiler is needed.
 - `report.R`: figures.
 - `utilities.R` and `utilities_forecast.R`: functions converted from
   `src/sesam.R`, `src/plotscript.R`, `src/extraPlots.R` and `src/forecast.R`.
+- `utilities_rtmb.R`: the SESAM model in RTMB, converted line by line from
+  `sesam.cpp`.
 
 ## Use for another stock
 

@@ -125,3 +125,34 @@ tables the template produces.
   distribution maps. These are made from other sources, not from the SESAM
   run.
 - Table 10.3.1: the history of tuning fleets used in earlier assessments.
+
+## 4. RTMB model against the original C++ model
+
+The template runs SESAM in RTMB (`utilities_rtmb.R`), converted from
+`sesam.cpp`. The original can still be used with `model_engine <- "TMB"`
+in `config.R`.
+
+At the same parameter values, the RTMB and C++ objective functions are equal
+(2075.337 at the starting values) and their gradients agree to 5e-12. With
+RTMB, all checks in `model/check.csv` against the online run pass:
+
+| Quantity | Difference |
+|---|---|
+| Negative log likelihood | 1.7e-08 |
+| Fixed parameters | 2.0e-05 |
+| SSB, Fbar, recruitment (max relative) | 2.0e-05 |
+| Mohn's rho (SSB, Fbar, recruitment) | 3.1e-05 |
+
+Compared with the outputs of the C++ model, all output tables agree to within
+a relative difference of 3e-4, except the OSA residual tests.
+
+The OSA residuals agree to within 1e-4 for 1,047 of the 1,080 observations,
+and all survey fleets give the same test p-values. A few catch residuals
+differ, mostly in 1984: these are the first predictions after the 12
+conditioning observations, which are numerically unstable in both versions
+(the C++ model predicts a mean of −478 on the log scale for one of them).
+They change the bias and variance test p-values for the catch (fleet 1) at
+ages 0 to 2 by up to 0.2.
+
+Once RTMB is loaded, models compiled from C++ can no longer be built in the
+same R session, so `config.R` loads only the package for the chosen engine.

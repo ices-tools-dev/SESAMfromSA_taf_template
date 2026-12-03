@@ -118,7 +118,7 @@ residN <- m$residN
 residQ <- y2q(as.numeric(rownames(residN)))
 process_bias_p <- t(sapply(1:4, function(q) {
   apply(residN[residQ == q, ], 2, function(x) {
-    ifelse(any(!is.na(x)), t.test(na.omit(x))$p.value, NA)
+    if (any(!is.na(x))) t.test(na.omit(x))$p.value else NA
   })
 }))
 process_bias_p <- cbind(Quarter = 1:4, as.data.frame(process_bias_p, check.names = FALSE))

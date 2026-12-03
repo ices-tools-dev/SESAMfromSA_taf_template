@@ -5,7 +5,16 @@
 # NP_Sep2025_bench_final on stockassessment.org (Norway pout).
 
 library(TAF)
-library(TMB)
+
+## -- model engine -------------------------------------------------------------
+
+# "RTMB": the model in utilities_rtmb.R, no compilation needed
+# "TMB":  the original sesam.cpp from stockassessment.org, compiled in model.R
+model_engine <- "RTMB"
+
+# Load only the package for the engine: once RTMB is loaded, models compiled
+# from C++ can no longer be built in the same R session
+if (model_engine == "RTMB") library(RTMB) else library(TMB)
 
 ## -- data ---------------------------------------------------------------------
 

@@ -138,15 +138,20 @@ sesam_setup <- function(obs, aux, leaveout = NULL, peel = NULL) {
        jump = jump, bigjump = bigjump)
 }
 
-# Fit SESAM. The DLL "sesam" must be loaded.
+# Fit SESAM, with the model engine set in config.R. For "TMB", the DLL
+# "sesam" must be loaded.
 #   setup: output from sesam_setup()
 #   joint: also compute the joint precision, needed for the forecast
 sesam_fit <- function(setup, joint = FALSE) {
   data <- setup$data
 
-  obj <- MakeADFun(data, setup$param, random = c("logF", "logN", "logR"),
-                   DLL = "sesam", inner.control = list(maxit = 1000),
-                   map = setup$map, silent = TRUE)
+  if (model_engine == "RTMB") {
+    obj <- sesam_rtmb(setup)
+  } else {
+    obj <- TMB::MakeADFun(data, setup$param, random = c("logF", "logN", "logR"),
+                          DLL = "sesam", inner.control = list(maxit = 1000),
+                          map = setup$map, silent = TRUE)
+  }
 
   lower <- rep(-Inf, length(obj$par))
   upper <- rep(Inf, length(obj$par))
@@ -219,10 +224,16 @@ sesam_osa <- function(fit, setup, mycond = 1:12) {
   epsfleet <- data$eps[data$fleet]
 
   set.seed(123)
-  OSA <- oneStepPredict(fit$obj, "logobs", "keep", discrete = FALSE,
-                        parallel = FALSE,
-                        subset = (max(mycond) + 1):length(data$obs),
-                        conditional = mycond)
+  subset <- (max(mycond) + 1):length(data$obs)
+  if (model_engine == "RTMB") {
+    # RTMB finds the observations (OBS) and keep indicator itself
+    OSA <- RTMB::oneStepPredict(fit$obj, discrete = FALSE, parallel = FALSE,
+                                subset = subset, conditional = mycond)
+  } else {
+    OSA <- TMB::oneStepPredict(fit$obj, "logobs", "keep", discrete = FALSE,
+                               parallel = FALSE, subset = subset,
+                               conditional = mycond)
+  }
 
   OSA$mnll <- diff(c(0, OSA$nll))
   OSA$Px <- exp(-OSA$mnll)
