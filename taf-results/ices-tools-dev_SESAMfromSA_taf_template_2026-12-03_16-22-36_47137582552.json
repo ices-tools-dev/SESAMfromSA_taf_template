@@ -1,0 +1,24 @@
+{
+  "repository": "ices-tools-dev_SESAMfromSA_taf_template",
+  "timestamp": "2026-12-03T16:22:36",
+  "taf_version": "4.4.0",
+  "qctaf_version": "1.0.0",
+  "github_sha": "92aa45f18f52e981a05316ea1cbb19b5a1edd61b",
+  "github_run_id": "47137582552",
+  "dependencies": {
+    "missing": {},
+    "failed": {}
+  },
+  "boot_passed": true,
+  "runs_passed": true,
+  "script_status": {
+    "utilities.R": true,
+    "data.R": true,
+    "model.R": true,
+    "output.R": true,
+    "report.R": true
+  },
+  "collected_directories": ["boot/data", "data", "model", "output", "report"],
+  "results_directory": "taf-results",
+  "passed": true
+}

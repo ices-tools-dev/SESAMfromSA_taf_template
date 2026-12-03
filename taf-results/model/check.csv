@@ -1,0 +1,9 @@
+Quantity,Measure,Difference,Tolerance,Pass
+Negative log likelihood,absolute difference,2.76108949037734e-08,0.001,TRUE
+Fixed parameters,max absolute difference,4.39414110419145e-05,0.001,TRUE
+SSB,max relative difference,3.23491716400781e-05,0.001,TRUE
+Fbar,max relative difference,4.28777969391225e-05,0.001,TRUE
+Recruitment,max relative difference,2.18748143403502e-05,0.001,TRUE
+Mohn's rho SSB,absolute difference,1.18277813233141e-05,0.001,TRUE
+Mohn's rho Fbar,absolute difference,1.32815658210883e-05,0.001,TRUE
+Mohn's rho Recruitment,absolute difference,1.90337695905041e-05,0.001,TRUE
